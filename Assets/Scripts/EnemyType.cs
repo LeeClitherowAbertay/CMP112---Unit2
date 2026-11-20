@@ -1,21 +1,30 @@
 using System;
-using System.Collections;
 using System.Collections.Generic;
-using Unity.VisualScripting;
 using UnityEngine;
 
 
-[CreateAssetMenu(fileName = "Data", menuName = "ScriptableObjects/EnemyType", order = 1)]
-public class EnemyType : ScriptableObject
+[Serializable]
+public class EnemyType
 {
 
     public string enemy_name;
 
+    public int frames_per_second;
+
+    public List<Sprite> idle_animation;
+
     [Serializable]
-    public class Action
+    public class Attack
     {
-        public int time_offset;
-        public AnimationClip animation;
+        public int anim_offset;
+        public int combo_timout;
+
+        [Serializable]
+        public class Combo
+        {
+            public List<Sprite> animation;
+        }
+        public List<Combo> combos;
     }
-    public List<Action> actions = new List<Action>();
+    public List<Attack> attacks;
 }

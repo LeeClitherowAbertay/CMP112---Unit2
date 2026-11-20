@@ -1,5 +1,4 @@
 using System;
-using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
@@ -11,16 +10,23 @@ public class Song : ScriptableObject
     public class Enemy
     {
         [Serializable]
-        public class Action
+        public class Attack
         {
             public int time;
-            public int action;
+            public int attack_index;
         }
 
         public int spawn_time;
-        public EnemyType enemy_type;
-        public List<Action> actions;
+
+        public int enemy_type_index;
+        public List<Attack> attacks;
     }
 
     public string song_name;
+
+    public PlayerType player;
+    public List<EnemyType> enemy_types;
+    public List<Enemy> enemies;
+
+    public ScoreData score;
 }
