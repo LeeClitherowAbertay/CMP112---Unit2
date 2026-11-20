@@ -13,6 +13,40 @@ MonoBehaviour:
   m_Name: Data
   m_EditorClassIdentifier: Assembly-CSharp::Song
   song_name: 
-  beats:
-  - time: 0
-    enemy: {fileID: 0}
+  player:
+    idle_animation: []
+    parry_animation: []
+    hit_animation: []
+  enemy_types:
+  - enemy_name: 
+    frames_per_second: 0
+    idle_animation: []
+    attacks:
+    - anim_offset: 0
+      combo_timout: 0
+      combos: []
+    - anim_offset: 0
+      combo_timout: 0
+      combos: []
+    - anim_offset: 0
+      combo_timout: 0
+      combos: []
+    - anim_offset: 0
+      combo_timout: 0
+      combos: []
+  enemies:
+  - spawn_time: 0
+    enemy_type_index: 0
+    attacks:
+    - time: 0
+      attack_index: 0
+    - time: 0
+      attack_index: 0
+    - time: 0
+      attack_index: 0
+    - time: 0
+      attack_index: 0
+  score:
+    score: 0
+    max_combo: 0
+    accuracy: 0
