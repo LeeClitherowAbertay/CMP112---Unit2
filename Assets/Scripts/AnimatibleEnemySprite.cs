@@ -24,7 +24,7 @@ public class AnimatibleEnemySprite : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-        sr.sprite = sprite_list[frame];
+        //sr.sprite = sprite_list[frame];
     }
 
     public void _start_attack(int attack_index)
@@ -36,5 +36,9 @@ public class AnimatibleEnemySprite : MonoBehaviour
     {
         frame = 0;
         sprite_list = enemy_type.idle_animation;
+    }
+    public void _end()
+    {
+
     }
 }

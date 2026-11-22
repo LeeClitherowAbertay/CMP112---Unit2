@@ -6,6 +6,13 @@ using UnityEngine;
 public class PlayerType
 {
     public List<Sprite> idle_animation;
-    public List<Sprite> parry_animation;
-    public List<Sprite> hit_animation;
+
+    [Serializable]
+    public class Parry
+    {
+        public List<Sprite> parry_animation;
+        public List<Sprite> hit_animation;
+    }
+
+    List<Parry> parries;
 }

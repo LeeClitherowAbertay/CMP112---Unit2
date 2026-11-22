@@ -12,14 +12,17 @@ public class Song : ScriptableObject
         [Serializable]
         public class Attack
         {
+
             public int time;
             public int attack_index;
+
         }
 
         public int spawn_time;
 
         public int enemy_type_index;
-        public List<Attack> attacks;
+        public List<Attack> attacks = new List<Attack> { };
+
     }
 
     public string song_name;

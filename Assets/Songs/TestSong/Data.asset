@@ -15,8 +15,6 @@ MonoBehaviour:
   song_name: 
   player:
     idle_animation: []
-    parry_animation: []
-    hit_animation: []
   enemy_types:
   - enemy_name: 
     frames_per_second: 0
@@ -38,15 +36,13 @@ MonoBehaviour:
   - spawn_time: 0
     enemy_type_index: 0
     attacks:
-    - time: 0
+    - time: 100
       attack_index: 0
-    - time: 0
+    - time: 1000
       attack_index: 0
-    - time: 0
-      attack_index: 0
-    - time: 0
+    - time: 2000
       attack_index: 0
   score:
-    score: 0
+    score: 1
     max_combo: 0
     accuracy: 0

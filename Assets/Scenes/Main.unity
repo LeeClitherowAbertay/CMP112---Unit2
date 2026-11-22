@@ -130,7 +130,7 @@ GameObject:
   - component: {fileID: 826919787}
   - component: {fileID: 826919786}
   m_Layer: 0
-  m_Name: Animator
+  m_Name: RhythmManager
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -148,13 +148,16 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 1f9bebd62ad18dd4da9bbaac3f4cea24, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SptiteAnimator
-  song: {fileID: 0}
+  song: {fileID: 11400000, guid: f1995d13867335447a24906d0f3535f4, type: 2}
   current_score:
     score: 0
     max_combo: 0
     accuracy: 0
-  enemy_pref: {fileID: 0}
+  enemy_pref: {fileID: 1719724289616618489, guid: 6c479dc5115010b4d9a8b3cdb2f5c319, type: 3}
   player_pref: {fileID: 0}
+  perf_window: 1000
+  good_window: 1000
+  miss_window: 1000
 --- !u!4 &826919787
 Transform:
   m_ObjectHideFlags: 0
