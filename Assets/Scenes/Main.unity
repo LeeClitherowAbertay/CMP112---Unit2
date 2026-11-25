@@ -155,9 +155,9 @@ MonoBehaviour:
     accuracy: 0
   enemy_pref: {fileID: 1719724289616618489, guid: 6c479dc5115010b4d9a8b3cdb2f5c319, type: 3}
   player_pref: {fileID: 0}
-  perf_window: 1000
-  good_window: 1000
-  miss_window: 1000
+  perf_window: 125
+  good_window: 250
+  miss_window: 500
 --- !u!4 &826919787
 Transform:
   m_ObjectHideFlags: 0

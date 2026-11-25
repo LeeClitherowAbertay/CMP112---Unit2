@@ -9,7 +9,7 @@ public class EnemyType
 
     public string enemy_name;
 
-    public int frames_per_second;
+    public float frames_per_second;
 
     public List<Sprite> idle_animation;
 

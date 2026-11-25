@@ -16,16 +16,33 @@ MonoBehaviour:
   player:
     idle_animation: []
   enemy_types:
-  - enemy_name: 
-    frames_per_second: 0
-    idle_animation: []
+  - enemy_name: Bob
+    frames_per_second: 4
+    idle_animation:
+    - {fileID: 10911, guid: 0000000000000000f000000000000000, type: 0}
+    - {fileID: 10913, guid: 0000000000000000f000000000000000, type: 0}
+    - {fileID: 10901, guid: 0000000000000000f000000000000000, type: 0}
     attacks:
     - anim_offset: 0
-      combo_timout: 0
-      combos: []
+      combo_timout: 2000
+      combos:
+      - animation:
+        - {fileID: 10915, guid: 0000000000000000f000000000000000, type: 0}
+        - {fileID: 10911, guid: 0000000000000000f000000000000000, type: 0}
+        - {fileID: 10913, guid: 0000000000000000f000000000000000, type: 0}
+        - {fileID: 10905, guid: 0000000000000000f000000000000000, type: 0}
+      - animation:
+        - {fileID: 10915, guid: 0000000000000000f000000000000000, type: 0}
     - anim_offset: 0
-      combo_timout: 0
-      combos: []
+      combo_timout: 2000
+      combos:
+      - animation:
+        - {fileID: 10915, guid: 0000000000000000f000000000000000, type: 0}
+        - {fileID: 10911, guid: 0000000000000000f000000000000000, type: 0}
+        - {fileID: 10913, guid: 0000000000000000f000000000000000, type: 0}
+        - {fileID: 10905, guid: 0000000000000000f000000000000000, type: 0}
+      - animation:
+        - {fileID: 10915, guid: 0000000000000000f000000000000000, type: 0}
     - anim_offset: 0
       combo_timout: 0
       combos: []
@@ -33,15 +50,13 @@ MonoBehaviour:
       combo_timout: 0
       combos: []
   enemies:
-  - spawn_time: 0
+  - spawn_time: 1000
     enemy_type_index: 0
     attacks:
-    - time: 100
-      attack_index: 0
-    - time: 1000
-      attack_index: 0
-    - time: 2000
-      attack_index: 0
+    - time: 6000
+      attack_index: 1
+    - time: 5000
+      attack_index: 1
   score:
     score: 1
     max_combo: 0

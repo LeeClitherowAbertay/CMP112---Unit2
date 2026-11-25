@@ -1,12 +1,28 @@
 using System.Collections.Generic;
+using Unity.VisualScripting;
 using UnityEngine;
 
 public class AnimatibleEnemySprite : MonoBehaviour
 {
     public EnemyType enemy_type;
 
-    public List<Sprite> sprite_list;
+    public List<Song.Enemy.Attack> attacks_left;
+
+    int current_attack_index = 0;
+
+    private int next_attack_index = 0;
+    private int next_attack_time = 0;
+
+    int combo = 0;
+
     int frame = 0;
+
+    float start_time = 0;
+
+    bool is_idle = true;
+
+
+
     SpriteRenderer sr;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
@@ -16,29 +32,124 @@ public class AnimatibleEnemySprite : MonoBehaviour
         if (sr == null)
         {
             Destroy(gameObject);
-            sprite_list = enemy_type.idle_animation;
             return;
         }
+        _start_idle();
+        _set_next_attack();
     }
 
     // Update is called once per frame
     void Update()
     {
-        //sr.sprite = sprite_list[frame];
+        if(next_attack_time < _get_time_mills())
+        {
+            if (attacks_left.Count > 0)
+            {
+                _start_attack(attacks_left[next_attack_index].attack_index);
+                attacks_left.RemoveAt(next_attack_index);
+                _set_next_attack();
+            }
+        }
+
+        if (is_idle)
+        {
+            frame = (Mathf.FloorToInt((Time.time - start_time) * enemy_type.frames_per_second)%enemy_type.idle_animation.Count);
+
+            sr.sprite = enemy_type.idle_animation[frame];
+        }
+        else
+        {
+            frame = Mathf.FloorToInt((Time.time - start_time) * enemy_type.frames_per_second);
+            if (frame > enemy_type.attacks[current_attack_index].combos[combo].animation.Count - 1)
+            {
+                frame = enemy_type.attacks[current_attack_index].combos[combo].animation.Count - 1;
+            }
+
+            sr.sprite = enemy_type.attacks[current_attack_index].combos[combo].animation[frame];
+            if(_get_time_mills() - _get_time_mills(start_time) > enemy_type.attacks[current_attack_index].combo_timout)
+            {
+
+                if (attacks_left.Count > 0)
+                {
+                    _start_idle();
+                }
+                else
+                {
+                    _end();
+                }
+            }
+        }
     }
 
-    public void _start_attack(int attack_index)
-    {
-        frame = 0;
-        sprite_list = enemy_type.attacks[attack_index].combos[0].animation;
-    }
-    public void _start_idle()
-    {
-        frame = 0;
-        sprite_list = enemy_type.idle_animation;
-    }
-    public void _end()
+    private void _start_attack(int attack_index)
     {
 
+        Debug.Log("attack_started");
+        Debug.Log(Time.time);
+
+        frame = 0;
+        start_time = Time.time;
+        is_idle = false;
+
+        if(attack_index == current_attack_index)
+        {
+            combo += 1;
+            if (combo > enemy_type.attacks[current_attack_index].combos.Count - 1)
+            {
+                combo = 0;
+            }
+        }
+        else
+        {
+            current_attack_index = attack_index;
+            combo = 0;
+        }
+        Debug.Log(combo);
     }
+
+    private void _start_idle()
+    {
+        frame = 0;
+        start_time = Time.time;
+        is_idle = true;
+    }
+    private void _end()
+    {
+        Debug.Log("Kill Enemy");
+        Debug.Log(Time.time);
+        Destroy(gameObject);
+    }
+
+    private void _set_next_attack()
+    {
+        Song.Enemy.Attack next_attack = new Song.Enemy.Attack();
+        int next_index = 0;
+        for (int i = 0; i < attacks_left.Count; i++)
+        {
+            if(i == 0)
+            {
+                next_attack = attacks_left[i];
+                continue;
+            }
+            if (attacks_left[i].time < next_attack.time)
+            {
+                next_attack = attacks_left[i];
+                next_index = i;
+            }
+        }
+        next_attack_time = next_attack.time + enemy_type.attacks[next_attack.attack_index].anim_offset;
+        next_attack_index = next_index;
+
+        Debug.Log(next_attack_time);
+    }
+
+    private int _get_time_mills()
+    {
+        return Mathf.FloorToInt(Time.time * 1000);
+    }
+    private int _get_time_mills(float value)
+    {
+        return Mathf.FloorToInt(value * 1000);
+    }
+
 }

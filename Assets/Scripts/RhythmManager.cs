@@ -17,8 +17,7 @@ public class RhythmManager : MonoBehaviour
 
     private List<Song.Enemy> enemies_left = new List<Song.Enemy> { };
 
-    private List<Song.Enemy> active_enemies = new List<Song.Enemy>{ };
-    private List<GameObject> active_enemy_animators = new List<GameObject> { };
+    private List<Song.Enemy> active_enemies = new List<Song.Enemy> { };
 
     public GameObject enemy_pref;
     public GameObject player_pref;
@@ -38,7 +37,7 @@ public class RhythmManager : MonoBehaviour
     }
     private void Update()
     {
-        for(int i = 0; i < enemies_left.Count; i++)
+        for (int i = 0; i < enemies_left.Count; i++)
         {
             if (enemies_left[i].spawn_time < _get_time())
             {
@@ -46,9 +45,7 @@ public class RhythmManager : MonoBehaviour
             }
         }
 
-        //_play_attack_animations();
-
-        if(Input.GetKeyDown(KeyCode.D) || Input.GetKeyDown(KeyCode.F) || Input.GetKeyDown(KeyCode.J) || Input.GetKeyDown(KeyCode.K))
+        if (Input.GetKeyDown(KeyCode.D) || Input.GetKeyDown(KeyCode.F) || Input.GetKeyDown(KeyCode.J) || Input.GetKeyDown(KeyCode.K))
         {
             List<int> keys = new List<int> { };
             if (Input.GetKeyDown(KeyCode.D))
@@ -70,17 +67,16 @@ public class RhythmManager : MonoBehaviour
 
             _parry_attacks(keys);
         }
-
     }
 
     void _start_song()
     {
-        if(song == null)
+        if (song == null)
         {
             return;
         }
         start_time = Mathf.FloorToInt(Time.time * 1000);
-        for(int i = 0; i < song.enemies.Count; i++)
+        for (int i = 0; i < song.enemies.Count; i++)
         {
             enemies_left.Add(song.enemies[i]);
         }
@@ -90,25 +86,29 @@ public class RhythmManager : MonoBehaviour
     {
 
         Debug.Log("Spawn");
+        Debug.Log(Time.time);
 
         Song.Enemy enemy = new Song.Enemy { };
 
-        foreach(Song.Enemy.Attack attack in enemies_left[enemy_index].attacks)
+
+        GameObject enemy_animator = Instantiate(enemy_pref);
+
+        AnimatibleEnemySprite enemy_animator_script = enemy_animator.GetComponent<AnimatibleEnemySprite>();
+        enemy_animator_script.enemy_type = song.enemy_types[enemies_left[enemy_index].enemy_type_index];
+
+        foreach (Song.Enemy.Attack attack in enemies_left[enemy_index].attacks)
         {
             enemy.attacks.Add(attack);
+            enemy_animator_script.attacks_left.Add(attack);
         }
+
 
         enemy.spawn_time = enemies_left[enemy_index].spawn_time;
         enemy.enemy_type_index = enemies_left[enemy_index].enemy_type_index;
         active_enemies.Add(enemy);
 
 
-        GameObject enemy_animator = Instantiate(enemy_pref);
-        active_enemy_animators.Add(enemy_animator);
 
-        AnimatibleEnemySprite enemy_animator_script = enemy_animator.GetComponent<AnimatibleEnemySprite>();
-        enemy_animator_script.enemy_type = song.enemy_types[enemies_left[enemy_index].enemy_type_index];
-        enemy_animator_script._start_idle();
 
         enemies_left.RemoveAt(enemy_index);
     }
@@ -134,7 +134,7 @@ public class RhythmManager : MonoBehaviour
                 Debug.Log("Hit");
                 Debug.Log(active_enemies[i].attacks[next_attack_index].time);
 
-                if (active_enemies[i].attacks.Count-1 == next_attack_index)
+                if (active_enemies[i].attacks.Count - 1 == next_attack_index)
                 {
                     enemies_to_kill.Add(i);
                 }
@@ -157,26 +157,25 @@ public class RhythmManager : MonoBehaviour
             }
         }
 
-        for(int i = 0; i < enemies_to_kill.Count; i++)
+        for (int i = 0; i < enemies_to_kill.Count; i++)
         {
             active_enemies.RemoveAt(enemies_to_kill[i]);
-            active_enemy_animators[i].GetComponent<AnimatibleEnemySprite>()._end();
-            active_enemy_animators.RemoveAt(enemies_to_kill[i]);
         }
 
     }
 
-    private int _next_attack(Song.Enemy enemy) {
+    private int _next_attack(Song.Enemy enemy)
+    {
 
         int next_attack_index = 0;
-        for(int i = 0; i < enemy.attacks.Count; i++)
+        for (int i = 0; i < enemy.attacks.Count; i++)
         {
             if (enemy.attacks[i].time + miss_window > _get_time())
             {
                 if (enemy.attacks[i].time < enemy.attacks[i].time)
                 {
                     next_attack_index = i;
-                } 
+                }
             }
         }
         return next_attack_index;
@@ -185,19 +184,5 @@ public class RhythmManager : MonoBehaviour
     private int _get_time()
     {
         return Mathf.FloorToInt(Time.time * 1000) - start_time;
-    }
-
-    private void _play_attack_animations()
-    {
-        for (int i = 0; i < active_enemies.Count; i++)
-        {
-            for (int a = 0; a < active_enemies[i].attacks.Count; a++)
-            {
-                if (active_enemies[i].attacks[a].time + song.enemy_types[active_enemies[i].enemy_type_index].attacks[active_enemies[i].attacks[a].attack_index].anim_offset >= _get_time())
-                {
-                    active_enemy_animators[i].GetComponent<AnimatibleEnemySprite>()._start_attack(active_enemies[i].attacks[a].attack_index);
-                }
-            }
-        }
     }
 }
