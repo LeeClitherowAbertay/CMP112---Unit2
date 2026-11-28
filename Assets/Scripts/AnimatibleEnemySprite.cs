@@ -89,9 +89,13 @@ public class AnimatibleEnemySprite : MonoBehaviour
 
         frame = 0;
         start_time = Time.time;
-        is_idle = false;
 
-        if(attack_index == current_attack_index)
+        if (is_idle || attack_index != current_attack_index)
+        {
+            current_attack_index = attack_index;
+            combo = 0;
+        }
+        else
         {
             combo += 1;
             if (combo > enemy_type.attacks[current_attack_index].combos.Count - 1)
@@ -99,12 +103,8 @@ public class AnimatibleEnemySprite : MonoBehaviour
                 combo = 0;
             }
         }
-        else
-        {
-            current_attack_index = attack_index;
-            combo = 0;
-        }
-        Debug.Log(combo);
+
+        is_idle = false;
     }
 
     private void _start_idle()
@@ -139,8 +139,6 @@ public class AnimatibleEnemySprite : MonoBehaviour
         }
         next_attack_time = next_attack.time + enemy_type.attacks[next_attack.attack_index].anim_offset;
         next_attack_index = next_index;
-
-        Debug.Log(next_attack_time);
     }
 
     private int _get_time_mills()

@@ -54,9 +54,9 @@ MonoBehaviour:
     enemy_type_index: 0
     attacks:
     - time: 6000
-      attack_index: 1
+      attack_index: 0
     - time: 5000
-      attack_index: 1
+      attack_index: 0
   score:
     score: 1
     max_combo: 0
