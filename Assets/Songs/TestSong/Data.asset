@@ -15,6 +15,7 @@ MonoBehaviour:
   song_name: 
   player:
     idle_animation: []
+    parries: []
   enemy_types:
   - enemy_name: Bob
     frames_per_second: 4
@@ -53,9 +54,9 @@ MonoBehaviour:
   - spawn_time: 1000
     enemy_type_index: 0
     attacks:
-    - time: 6000
+    - time: 2000
       attack_index: 0
-    - time: 5000
+    - time: 3000
       attack_index: 0
   score:
     score: 1
