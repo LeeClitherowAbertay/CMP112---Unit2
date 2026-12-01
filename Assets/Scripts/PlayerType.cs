@@ -14,5 +14,5 @@ public class PlayerType
         public List<Sprite> hit_animation;
     }
 
-    List<Parry> parries;
+    public List<Parry> parries;
 }
