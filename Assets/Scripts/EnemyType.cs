@@ -18,6 +18,7 @@ public class EnemyType
     {
         public int anim_offset;
         public int combo_timout;
+        public int pos_offset;
 
         [Serializable]
         public class Combo

@@ -5,6 +5,9 @@ using UnityEngine;
 [Serializable]
 public class PlayerType
 {
+
+    public int frames_per_second;
+
     public List<Sprite> idle_animation;
 
     [Serializable]

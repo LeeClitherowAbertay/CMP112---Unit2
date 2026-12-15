@@ -19,6 +19,8 @@ public class RhythmManager : MonoBehaviour
 
     private List<Song.Enemy> active_enemies = new List<Song.Enemy> { };
 
+    private AnimatiblePlayerSprite player_animator;
+
     public GameObject enemy_pref;
     public GameObject player_pref;
 
@@ -33,7 +35,6 @@ public class RhythmManager : MonoBehaviour
 
     private void Start()
     {
-        _start_song();
     }
     private void Update()
     {
@@ -69,17 +70,25 @@ public class RhythmManager : MonoBehaviour
         }
     }
 
-    void _start_song()
+    public void _start_song(Song new_song)
     {
-        if (song == null)
+        if (new_song == null)
         {
             return;
         }
+        song = new_song;
         start_time = Mathf.FloorToInt(Time.time * 1000);
+
         for (int i = 0; i < song.enemies.Count; i++)
         {
             enemies_left.Add(song.enemies[i]);
         }
+
+        GameObject player_obj = Instantiate(player_pref);
+        player_animator = player_obj.GetComponent<AnimatiblePlayerSprite>();
+        player_animator.player_type = song.player_type;
+        player_obj.transform.position = song.player_pos;
+
     }
 
     private void _spawn_enemy(int enemy_index)
@@ -92,9 +101,11 @@ public class RhythmManager : MonoBehaviour
 
 
         GameObject enemy_animator = Instantiate(enemy_pref);
+        enemy_animator.transform.position = song.enemy_pos;
 
         AnimatibleEnemySprite enemy_animator_script = enemy_animator.GetComponent<AnimatibleEnemySprite>();
         enemy_animator_script.enemy_type = song.enemy_types[enemies_left[enemy_index].enemy_type_index];
+        enemy_animator_script.player_pos = song.player_pos;
 
         foreach (Song.Enemy.Attack attack in enemies_left[enemy_index].attacks)
         {
@@ -142,14 +153,17 @@ public class RhythmManager : MonoBehaviour
                 if (active_enemies[i].attacks[next_attack_index].time - perf_window < _get_time() && active_enemies[i].attacks[next_attack_index].time + perf_window > _get_time())
                 {
                     Debug.Log("Perfect");
+                    player_animator._start_parry(attack_indexes[i], false);
                 }
                 else if (active_enemies[i].attacks[next_attack_index].time - good_window < _get_time() && active_enemies[i].attacks[next_attack_index].time + good_window > _get_time())
                 {
                     Debug.Log("Good");
+                    player_animator._start_parry(attack_indexes[i], false);
                 }
                 else
                 {
                     Debug.Log("Miss");
+                    player_animator._start_parry(attack_indexes[i], true);
                 }
 
                 active_enemies[i].attacks.RemoveAt(next_attack_index);

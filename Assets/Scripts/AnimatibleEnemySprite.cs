@@ -4,6 +4,9 @@ using UnityEngine;
 
 public class AnimatibleEnemySprite : MonoBehaviour
 {
+    public Vector2 player_pos = new Vector2(0,0);
+    public Vector2 default_pos = new Vector2(0, 0);
+
     public EnemyType enemy_type;
 
     public List<Song.Enemy.Attack> attacks_left;
@@ -34,6 +37,7 @@ public class AnimatibleEnemySprite : MonoBehaviour
             Destroy(gameObject);
             return;
         }
+        default_pos = transform.position;
         _start_idle();
         _set_next_attack();
     }
@@ -83,7 +87,6 @@ public class AnimatibleEnemySprite : MonoBehaviour
 
     private void _start_attack(int attack_index)
     {
-
         Debug.Log("attack_started");
         Debug.Log(Time.time);
 
@@ -92,6 +95,7 @@ public class AnimatibleEnemySprite : MonoBehaviour
 
         if (is_idle || attack_index != current_attack_index)
         {
+            transform.position = new Vector2(player_pos.x+enemy_type.attacks[attack_index].pos_offset, default_pos.y);
             current_attack_index = attack_index;
             combo = 0;
         }

@@ -25,11 +25,15 @@ public class Song : ScriptableObject
 
     }
 
+    public Sprite icon;
+
     public string song_name;
 
-    public PlayerType player;
+    public PlayerType player_type;
+    public Vector2 player_pos;
     public List<EnemyType> enemy_types;
     public List<Enemy> enemies;
+    public Vector2 enemy_pos;
 
     public ScoreData score;
 }

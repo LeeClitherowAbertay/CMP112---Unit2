@@ -13,29 +13,46 @@ MonoBehaviour:
   m_Name: Data
   m_EditorClassIdentifier: Assembly-CSharp::Song
   song_name: 
-  player:
-    idle_animation: []
-    parries: []
+  player_type:
+    frames_per_second: 4
+    idle_animation:
+    - {fileID: 4966732595609684114, guid: e37cf3092f89ccc4d9c8462f1781987b, type: 3}
+    parries:
+    - parry_animation:
+      - {fileID: -6099873399732076034, guid: 45f7e32d6c73dfe479a61fbb61681e8f, type: 3}
+      - {fileID: -6099873399732076034, guid: 45f7e32d6c73dfe479a61fbb61681e8f, type: 3}
+      - {fileID: -6099873399732076034, guid: 45f7e32d6c73dfe479a61fbb61681e8f, type: 3}
+      hit_animation:
+      - {fileID: 8166710274925509176, guid: 82e3849835b92cc4a8a05151f43b713b, type: 3}
+      - {fileID: 8166710274925509176, guid: 82e3849835b92cc4a8a05151f43b713b, type: 3}
+      - {fileID: 8166710274925509176, guid: 82e3849835b92cc4a8a05151f43b713b, type: 3}
+    - parry_animation: []
+      hit_animation: []
+    - parry_animation: []
+      hit_animation: []
+    - parry_animation: []
+      hit_animation: []
+  player_pos: {x: -8, y: -2}
   enemy_types:
   - enemy_name: Bob
     frames_per_second: 4
     idle_animation:
-    - {fileID: 10911, guid: 0000000000000000f000000000000000, type: 0}
-    - {fileID: 10913, guid: 0000000000000000f000000000000000, type: 0}
-    - {fileID: 10901, guid: 0000000000000000f000000000000000, type: 0}
+    - {fileID: 2063826154672905881, guid: 55b2e52eccd9d354e89d7cee1ccf3536, type: 3}
     attacks:
     - anim_offset: 0
       combo_timout: 2000
+      pos_offset: 2
       combos:
       - animation:
-        - {fileID: 10915, guid: 0000000000000000f000000000000000, type: 0}
-        - {fileID: 10911, guid: 0000000000000000f000000000000000, type: 0}
-        - {fileID: 10913, guid: 0000000000000000f000000000000000, type: 0}
-        - {fileID: 10905, guid: 0000000000000000f000000000000000, type: 0}
+        - {fileID: -6099873399732076034, guid: 45f7e32d6c73dfe479a61fbb61681e8f, type: 3}
+        - {fileID: -6410442598547967069, guid: e71211f059a424c499cde6657a720264, type: 3}
+        - {fileID: -6920274672158514710, guid: ca2351bdf96c16e40a41f735d8fec600, type: 3}
+        - {fileID: -8637307958777317588, guid: 9ec1dd2eea201b543b582a9effb376ef, type: 3}
       - animation:
-        - {fileID: 10915, guid: 0000000000000000f000000000000000, type: 0}
+        - {fileID: -2615874204119335, guid: e6115915777ceea49ac8f92c732b6eb4, type: 3}
     - anim_offset: 0
       combo_timout: 2000
+      pos_offset: 0
       combos:
       - animation:
         - {fileID: 10915, guid: 0000000000000000f000000000000000, type: 0}
@@ -46,9 +63,11 @@ MonoBehaviour:
         - {fileID: 10915, guid: 0000000000000000f000000000000000, type: 0}
     - anim_offset: 0
       combo_timout: 0
+      pos_offset: 0
       combos: []
     - anim_offset: 0
       combo_timout: 0
+      pos_offset: 0
       combos: []
   enemies:
   - spawn_time: 1000
@@ -58,6 +77,7 @@ MonoBehaviour:
       attack_index: 0
     - time: 3000
       attack_index: 0
+  enemy_pos: {x: 3, y: -2}
   score:
     score: 1
     max_combo: 0
