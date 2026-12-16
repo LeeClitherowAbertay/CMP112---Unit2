@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using Unity.VisualScripting;
 using UnityEngine;
@@ -9,7 +10,20 @@ public class AnimatibleEnemySprite : MonoBehaviour
 
     public EnemyType enemy_type;
 
-    public List<Song.Enemy.Attack> attacks_left;
+    public List<Attack> attacks_left = new List<Attack> { };
+
+    [Serializable]
+    public class Attack
+    {
+        public int time;
+        public int attack_index;
+
+        public Attack(int new_time, int new_attack_index)
+        {
+            time = new_time;
+            attack_index = new_attack_index;
+        }
+    }
 
     int current_attack_index = 0;
 
@@ -21,6 +35,7 @@ public class AnimatibleEnemySprite : MonoBehaviour
     int frame = 0;
 
     float start_time = 0;
+    public int song_start_time = 0;
 
     bool is_idle = true;
 
@@ -88,7 +103,7 @@ public class AnimatibleEnemySprite : MonoBehaviour
     private void _start_attack(int attack_index)
     {
         Debug.Log("attack_started");
-        Debug.Log(Time.time);
+        Debug.Log(_get_time_mills());
 
         frame = 0;
         start_time = Time.time;
@@ -120,13 +135,13 @@ public class AnimatibleEnemySprite : MonoBehaviour
     private void _end()
     {
         Debug.Log("Kill Enemy");
-        Debug.Log(Time.time);
+        Debug.Log(_get_time_mills());
         Destroy(gameObject);
     }
 
     private void _set_next_attack()
     {
-        Song.Enemy.Attack next_attack = new Song.Enemy.Attack();
+        Attack next_attack = new Attack(0,0);
         int next_index = 0;
         for (int i = 0; i < attacks_left.Count; i++)
         {
@@ -147,11 +162,11 @@ public class AnimatibleEnemySprite : MonoBehaviour
 
     private int _get_time_mills()
     {
-        return Mathf.FloorToInt(Time.time * 1000);
+        return Mathf.FloorToInt(Time.time * 1000) - song_start_time;
     }
     private int _get_time_mills(float value)
     {
-        return Mathf.FloorToInt(value * 1000);
+        return Mathf.FloorToInt(value * 1000) - song_start_time;
     }
 
 }

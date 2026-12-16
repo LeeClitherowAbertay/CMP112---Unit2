@@ -15,7 +15,7 @@ public class Song : ScriptableObject
 
             public int time;
             public int attack_index;
-
+            
         }
 
         public int spawn_time;

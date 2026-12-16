@@ -597,7 +597,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 1f9bebd62ad18dd4da9bbaac3f4cea24, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SptiteAnimator
-  song: {fileID: 11400000, guid: f1995d13867335447a24906d0f3535f4, type: 2}
+  song: {fileID: 0}
   current_score:
     score: 0
     max_combo: 0
@@ -1440,6 +1440,7 @@ GameObject:
   - component: {fileID: 2061545332}
   - component: {fileID: 2061545334}
   - component: {fileID: 2061545333}
+  - component: {fileID: 2061545335}
   m_Layer: 0
   m_Name: SongList
   m_TagString: Untagged
@@ -1505,6 +1506,18 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 2061545331}
   m_CullTransparentMesh: 1
+--- !u!114 &2061545335
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2061545331}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 86e9f70c1b79832418781900ab1a294c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: '::'
 --- !u!224 &2138190652 stripped
 RectTransform:
   m_CorrespondingSourceObject: {fileID: 2975125971481741709, guid: 1846a2f33c675584185d8ccae1667de4, type: 3}
@@ -1614,6 +1627,26 @@ PrefabInstance:
       propertyPath: song
       value: 
       objectReference: {fileID: 11400000, guid: f1995d13867335447a24906d0f3535f4, type: 2}
+    - target: {fileID: 8804823888434713415, guid: 1846a2f33c675584185d8ccae1667de4, type: 3}
+      propertyPath: m_Type
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 8804823888434713415, guid: 1846a2f33c675584185d8ccae1667de4, type: 3}
+      propertyPath: m_Sprite
+      value: 
+      objectReference: {fileID: 10907, guid: 0000000000000000f000000000000000, type: 0}
+    - target: {fileID: 8804823888434713415, guid: 1846a2f33c675584185d8ccae1667de4, type: 3}
+      propertyPath: m_Color.b
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8804823888434713415, guid: 1846a2f33c675584185d8ccae1667de4, type: 3}
+      propertyPath: m_Color.g
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8804823888434713415, guid: 1846a2f33c675584185d8ccae1667de4, type: 3}
+      propertyPath: m_Color.r
+      value: 0
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
