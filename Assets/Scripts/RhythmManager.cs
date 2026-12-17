@@ -21,7 +21,8 @@ public class RhythmManager : MonoBehaviour
     private Song song;
 
     private ScoreData current_score;
-    private int combo = 0;
+    private int total_attacks_completed;
+    private float raw_acruacy;
 
     private List<int> enemies_left = new List<int> { };
 
@@ -72,9 +73,15 @@ public class RhythmManager : MonoBehaviour
 
     private void Update()
     {
+
+        if (!rhythm_playing)
+        {
+            return;
+        }
+
         for (int i = 0; i < enemies_left.Count; i++)
         {
-            if (song.enemies[enemies_left[i]].spawn_time < _get_time())
+            if (song.enemies[enemies_left[i]].spawn_time <= _get_time())
             {
                 _spawn_enemy(enemies_left[i]);
                 enemies_left.RemoveAt(i);
@@ -111,7 +118,7 @@ public class RhythmManager : MonoBehaviour
             {
                 if (active_enemies[enemy_index].attacks[attack_index].hit == false)
                 {
-                    if (active_enemies[enemy_index].attacks[attack_index].time + good_window < _get_time())
+                    if (active_enemies[enemy_index].attacks[attack_index].time + good_window <= _get_time())
                     {
                         _hit(enemy_index, attack_index);
                         _miss();
@@ -130,7 +137,7 @@ public class RhythmManager : MonoBehaviour
 
         if (rhythm_playing)
         {
-            if (_get_time() > song.duration_in_seconds * 1000)
+            if (_get_time() >= song.duration_in_seconds * 1000)
             {
                 _end_song();
             }
@@ -150,6 +157,8 @@ public class RhythmManager : MonoBehaviour
         Debug.Log(_get_time());
 
         current_score = new ScoreData();
+        UI_manager._update_score(current_score);
+
 
         for (int i = 0; i < song.enemies.Count; i++)
         {
@@ -180,6 +189,25 @@ public class RhythmManager : MonoBehaviour
         active_animators.Clear();
         active_enemies.Clear();
         audio_source.Stop();
+
+        song.score.attempts += 1;
+
+        if(song.score.accuracy < current_score.accuracy)
+        {
+            song.score.accuracy = current_score.accuracy;
+        }
+        if (song.score.max_combo < current_score.max_combo)
+        {
+            song.score.max_combo = current_score.max_combo;
+        }
+        if (song.score.score < current_score.score)
+        {
+            song.score.score = current_score.score;
+        }
+
+
+
+        UI_manager._end_song(current_score);
     }
 
     private void _play_song()
@@ -231,21 +259,21 @@ public class RhythmManager : MonoBehaviour
                 continue;
             }
 
-            if (active_enemies[i].attacks[next_attack_index].time - miss_window < _get_time() && active_enemies[i].attacks[next_attack_index].time + miss_window > _get_time())
+            if (active_enemies[i].attacks[next_attack_index].time - miss_window <= _get_time() && active_enemies[i].attacks[next_attack_index].time + miss_window >= _get_time())
             {
                 _hit(i, next_attack_index);
 
-                if (active_enemies[i].attacks[next_attack_index].time - perf_window < _get_time() && active_enemies[i].attacks[next_attack_index].time + perf_window > _get_time())
+                if (active_enemies[i].attacks[next_attack_index].time - perf_window <= _get_time() && active_enemies[i].attacks[next_attack_index].time + perf_window >= _get_time())
                 {
                     Debug.Log("Perfect");
                     player_animator._start_parry(attack_indexes[i], false);
-                    _increase_combo();
+                    _hit_score(true);
                 }
-                else if (active_enemies[i].attacks[next_attack_index].time - good_window < _get_time() && active_enemies[i].attacks[next_attack_index].time + good_window > _get_time())
+                else if (active_enemies[i].attacks[next_attack_index].time - good_window <= _get_time() && active_enemies[i].attacks[next_attack_index].time + good_window >= _get_time())
                 {
                     Debug.Log("Good");
                     player_animator._start_parry(attack_indexes[i], false);
-                    _increase_combo();
+                    _hit_score(false);
                 }
                 else
                 {
@@ -263,7 +291,7 @@ public class RhythmManager : MonoBehaviour
         {
             if (active_enemies[enemy_index].attacks[i].hit == false)
             { 
-                if (active_enemies[enemy_index].attacks[i].time + miss_window > _get_time())
+                if (active_enemies[enemy_index].attacks[i].time + miss_window >= _get_time())
                 {
                     if (has_prev == false)
                     {
@@ -293,17 +321,40 @@ public class RhythmManager : MonoBehaviour
     {
         Debug.Log("Miss");
         player_animator._start_parry(0, true);
-        combo = 0;
+        current_score.combo = 0;
+        current_score.is_max_combo = false;
+        current_score.is_perf_combo = false;
+        total_attacks_completed += 1;
+
+        current_score.accuracy = (raw_acruacy / total_attacks_completed) * 100;
+
+        UI_manager._update_score(current_score);
     }
 
-    private void _increase_combo()
+    private void _hit_score(bool perf)
     {
-        combo += 1;
-        if (combo > current_score.max_combo)
+        total_attacks_completed += 1;
+        current_score.combo += 1;
+        if (current_score.combo > current_score.max_combo)
         {
-            current_score.max_combo = combo;
+            current_score.max_combo = current_score.combo;
         }
+        if (perf)
+        {
+            raw_acruacy += 1;
+        }
+        else 
+        {
+            raw_acruacy += (float)0.75;
+            current_score.is_perf_combo = false;
+        }
+
+        current_score.accuracy = (raw_acruacy / total_attacks_completed) * 100;
+        
+        UI_manager._update_score(current_score);
     }
+
+    
 
     private int _get_time()
     {

@@ -26,6 +26,7 @@ public class Song : ScriptableObject
     }
 
     public Sprite icon;
+    public Sprite background;
 
     public string song_name;
 

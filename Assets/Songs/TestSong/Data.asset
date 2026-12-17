@@ -13,6 +13,7 @@ MonoBehaviour:
   m_Name: Data
   m_EditorClassIdentifier: Assembly-CSharp::Song
   icon: {fileID: -8637307958777317588, guid: 9ec1dd2eea201b543b582a9effb376ef, type: 3}
+  background: {fileID: 4966732595609684114, guid: e37cf3092f89ccc4d9c8462f1781987b, type: 3}
   song_name: TestSong
   song: {fileID: 8300000, guid: 77850010a53792843a614d2eba05bd20, type: 3}
   duration_in_seconds: 10
@@ -83,5 +84,10 @@ MonoBehaviour:
   enemy_pos: {x: 3, y: -2}
   score:
     score: 1
-    max_combo: 0
-    accuracy: 0
+    combo: 0
+    max_combo: 2
+    is_max_combo: 1
+    is_perf_combo: 1
+    accuracy: 87.5
+    song_complete: 0
+    attempts: 4

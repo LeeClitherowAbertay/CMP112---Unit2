@@ -60,7 +60,7 @@ public class AnimatibleEnemySprite : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-        if(next_attack_time < _get_time_mills())
+        if(next_attack_time <= _get_time_mills())
         {
             if (attacks_left.Count > 0)
             {
@@ -85,7 +85,7 @@ public class AnimatibleEnemySprite : MonoBehaviour
             }
 
             sr.sprite = enemy_type.attacks[current_attack_index].combos[combo].animation[frame];
-            if(_get_time_mills() - _get_time_mills(start_time) > enemy_type.attacks[current_attack_index].combo_timout)
+            if(_get_time_mills() - _get_time_mills(start_time) >= enemy_type.attacks[current_attack_index].combo_timout)
             {
 
                 if (attacks_left.Count > 0)

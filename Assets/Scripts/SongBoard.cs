@@ -31,7 +31,7 @@ public class SongBoard : MonoBehaviour
         {
             return;
         }
-        uim._song_selected();
+        uim._song_selected(song);
         rm._start_song(song);
     }
 
