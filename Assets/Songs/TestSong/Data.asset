@@ -14,6 +14,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Song
   icon: {fileID: -8637307958777317588, guid: 9ec1dd2eea201b543b582a9effb376ef, type: 3}
   song_name: TestSong
+  song: {fileID: 8300000, guid: 77850010a53792843a614d2eba05bd20, type: 3}
+  duration_in_seconds: 10
   player_type:
     frames_per_second: 4
     idle_animation:
@@ -83,4 +85,3 @@ MonoBehaviour:
     score: 1
     max_combo: 0
     accuracy: 0
-    name: {fileID: 0}

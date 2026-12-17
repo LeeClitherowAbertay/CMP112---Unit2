@@ -8,16 +8,26 @@ using UnityEngine.InputSystem;
 
 public class RhythmManager : MonoBehaviour
 {
+
+    public UIManager UI_manager;
+    public int start_deley_mills;
+
+    private AudioSource audio_source;
+
     private int start_time;
 
-    public Song song;
+    private bool rhythm_playing;
 
-    public ScoreData current_score;
+    private Song song;
+
+    private ScoreData current_score;
     private int combo = 0;
 
     private List<int> enemies_left = new List<int> { };
 
     private List<ActiveEnemy> active_enemies = new List<ActiveEnemy> { };
+
+    private List<GameObject> active_animators = new List<GameObject> { };
 
     public class Attack
     {
@@ -54,14 +64,12 @@ public class RhythmManager : MonoBehaviour
     public int good_window;
     public int miss_window;
 
-
-
-
-
-
     private void Start()
     {
+        rhythm_playing = false;
+        audio_source = gameObject.GetComponent<AudioSource>();
     }
+
     private void Update()
     {
         for (int i = 0; i < enemies_left.Count; i++)
@@ -119,6 +127,15 @@ public class RhythmManager : MonoBehaviour
                 active_enemies.RemoveAt(enemy_index);
             }
         }
+
+        if (rhythm_playing)
+        {
+            if (_get_time() > song.duration_in_seconds * 1000)
+            {
+                _end_song();
+            }
+        }
+
     }
 
     public void _start_song(Song new_song)
@@ -127,8 +144,9 @@ public class RhythmManager : MonoBehaviour
         {
             return;
         }
+        rhythm_playing = true;
         song = new_song;
-        start_time = Mathf.FloorToInt(Time.time * 1000);
+        start_time = Mathf.FloorToInt(Time.time * 1000) + start_deley_mills;
         Debug.Log(_get_time());
 
         current_score = new ScoreData();
@@ -142,7 +160,31 @@ public class RhythmManager : MonoBehaviour
         player_animator = player_obj.GetComponent<AnimatiblePlayerSprite>();
         player_animator.player_type = song.player_type;
         player_obj.transform.position = song.player_pos;
+        active_animators.Add(player_obj);
 
+        Invoke("_play_song", (float)start_deley_mills / 1000);
+    }
+
+    public void _end_song()
+    {
+        Debug.Log(_get_time());
+        rhythm_playing = false;
+        for(int i = 0; i < active_animators.Count; i++)
+        {
+            if (active_animators[i] != null)
+            {
+                Destroy(active_animators[i]);
+            }
+        }
+        enemies_left.Clear();
+        active_animators.Clear();
+        active_enemies.Clear();
+        audio_source.Stop();
+    }
+
+    private void _play_song()
+    {
+        audio_source.PlayOneShot(song.song);
     }
 
     private void _spawn_enemy(int enemy_index)
@@ -156,6 +198,7 @@ public class RhythmManager : MonoBehaviour
 
         GameObject enemy_animator = Instantiate(enemy_pref);
         enemy_animator.transform.position = song.enemy_pos;
+        active_animators.Add(enemy_animator);
 
         AnimatibleEnemySprite enemy_animator_script = enemy_animator.GetComponent<AnimatibleEnemySprite>();
         enemy_animator_script.enemy_type = song.enemy_types[song.enemies[enemy_index].enemy_type_index];
@@ -171,6 +214,7 @@ public class RhythmManager : MonoBehaviour
         }
 
         active_enemies.Add(new ActiveEnemy(song.enemies[enemy_index].enemy_type_index, attacks));
+
     }
 
 

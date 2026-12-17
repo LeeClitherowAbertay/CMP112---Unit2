@@ -29,6 +29,9 @@ public class Song : ScriptableObject
 
     public string song_name;
 
+    public AudioClip song;
+    public float duration_in_seconds;
+
     public PlayerType player_type;
     public Vector2 player_pos;
     public List<EnemyType> enemy_types;

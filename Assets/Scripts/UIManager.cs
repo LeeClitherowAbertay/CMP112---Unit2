@@ -30,6 +30,11 @@ public class UIManager : MonoBehaviour
         rhythm_ui.enabled = true;
     }
 
+    public void _end_song(ScoreData score)
+    {
+
+    }
+
     public void _play()
     {
         main_menu.enabled = false;
