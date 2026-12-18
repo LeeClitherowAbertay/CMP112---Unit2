@@ -37,18 +37,24 @@ public class AnimatiblePlayerSprite : MonoBehaviour
         else
         {
             frame = Mathf.FloorToInt((Time.time - start_time) * player_type.frames_per_second);
-            if(was_hit)
+            if (was_hit)
             {
-                sr.sprite = player_type.parries[current_parry].hit_animation[frame];
-                if(frame == player_type.parries[current_parry].hit_animation.Count - 1)
+                if (frame < player_type.parries[current_parry].hit_animation.Count)
+                {
+                    sr.sprite = player_type.parries[current_parry].hit_animation[frame];
+                }
+                else
                 {
                     _start_idle();
                 }
             }
             else
             {
-                sr.sprite = player_type.parries[current_parry].parry_animation[frame];
-                if (frame == player_type.parries[current_parry].parry_animation.Count - 1)
+                if (frame < player_type.parries[current_parry].parry_animation.Count)
+                {
+                    sr.sprite = player_type.parries[current_parry].parry_animation[frame];
+                }
+                else
                 {
                     _start_idle();
                 }
@@ -64,9 +70,12 @@ public class AnimatiblePlayerSprite : MonoBehaviour
 
     public void _start_parry(int parry, bool hit)
     {
-        start_time = Time.time;
-        is_idle = false;
-        current_parry = parry;
-        was_hit = hit;
+        if (parry < player_type.parries.Count)
+        {
+            start_time = Time.time;
+            is_idle = false;
+            current_parry = parry;
+            was_hit = hit;
+        }
     }
 }

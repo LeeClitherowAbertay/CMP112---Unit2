@@ -888,9 +888,9 @@ MonoBehaviour:
   start_deley_mills: 0
   enemy_pref: {fileID: 1719724289616618489, guid: 6c479dc5115010b4d9a8b3cdb2f5c319, type: 3}
   player_pref: {fileID: 1539756821668501382, guid: 9effa49dfbecde749acb4846fd6fe16b, type: 3}
-  perf_window: 125
-  good_window: 250
-  miss_window: 500
+  perf_window: 75
+  good_window: 150
+  miss_window: 250
 --- !u!4 &826919787
 Transform:
   m_ObjectHideFlags: 0
@@ -3152,7 +3152,7 @@ PrefabInstance:
     - target: {fileID: 7749063576991810196, guid: 1846a2f33c675584185d8ccae1667de4, type: 3}
       propertyPath: song
       value: 
-      objectReference: {fileID: 11400000, guid: f1995d13867335447a24906d0f3535f4, type: 2}
+      objectReference: {fileID: 11400000, guid: b6bbf6f01499a9b4cb9136269c8363fc, type: 2}
     - target: {fileID: 8804823888434713415, guid: 1846a2f33c675584185d8ccae1667de4, type: 3}
       propertyPath: m_Type
       value: 1

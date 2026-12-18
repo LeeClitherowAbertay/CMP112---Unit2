@@ -121,7 +121,7 @@ public class RhythmManager : MonoBehaviour
                     if (active_enemies[enemy_index].attacks[attack_index].time + good_window <= _get_time())
                     {
                         _hit(enemy_index, attack_index);
-                        _miss();
+                        _miss(attack_index);
                     }
                     else
                     {
@@ -266,18 +266,18 @@ public class RhythmManager : MonoBehaviour
                 if (active_enemies[i].attacks[next_attack_index].time - perf_window <= _get_time() && active_enemies[i].attacks[next_attack_index].time + perf_window >= _get_time())
                 {
                     Debug.Log("Perfect");
-                    player_animator._start_parry(attack_indexes[i], false);
+                    player_animator._start_parry(next_attack_index, false);
                     _hit_score(true);
                 }
                 else if (active_enemies[i].attacks[next_attack_index].time - good_window <= _get_time() && active_enemies[i].attacks[next_attack_index].time + good_window >= _get_time())
                 {
                     Debug.Log("Good");
-                    player_animator._start_parry(attack_indexes[i], false);
+                    player_animator._start_parry(next_attack_index, false);
                     _hit_score(false);
                 }
                 else
                 {
-                    _miss();
+                    _miss(next_attack_index);
                 }
             }
         }
@@ -317,10 +317,10 @@ public class RhythmManager : MonoBehaviour
         active_enemies[enemy_index].attacks[attack_index].hit = true;
     }
 
-    private void _miss()
+    private void _miss(int attack_index)
     {
         Debug.Log("Miss");
-        player_animator._start_parry(0, true);
+        player_animator._start_parry(attack_index, true);
         current_score.combo = 0;
         current_score.is_max_combo = false;
         current_score.is_perf_combo = false;

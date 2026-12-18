@@ -1,0 +1,103 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6a35db21e700a2048914acf62d5c0f87, type: 3}
+  m_Name: MainSong
+  m_EditorClassIdentifier: Assembly-CSharp::Song
+  icon: {fileID: -3306836452668857077, guid: a7653e8cdd9c4534eac05fd73d98f411, type: 3}
+  background: {fileID: 4966732595609684114, guid: e37cf3092f89ccc4d9c8462f1781987b, type: 3}
+  song_name: MainSong
+  song: {fileID: 8300000, guid: 77850010a53792843a614d2eba05bd20, type: 3}
+  duration_in_seconds: 116
+  player_type:
+    frames_per_second: 4
+    idle_animation:
+    - {fileID: 21300000, guid: dcc458ef1a67db84f83e86139e353eac, type: 3}
+    - {fileID: 21300000, guid: 68b27ac3f57e48749953c48a5c0fefd5, type: 3}
+    - {fileID: 21300000, guid: 3b726d922b02e15409303dc7d833187d, type: 3}
+    - {fileID: 21300000, guid: 1d5c40932496b6e4892732c3c943e44a, type: 3}
+    parries:
+    - parry_animation:
+      - {fileID: 21300000, guid: 0ec9a160acf57254c8b0c6d56dcc0867, type: 3}
+      hit_animation:
+      - {fileID: 21300000, guid: 4c16021735c7ed84c99d757e01b220ee, type: 3}
+    - parry_animation:
+      - {fileID: 21300000, guid: 9184fbfab6d62234e9254dc0a72cc506, type: 3}
+      hit_animation:
+      - {fileID: 21300000, guid: 4c16021735c7ed84c99d757e01b220ee, type: 3}
+    - parry_animation:
+      - {fileID: 21300000, guid: 214b4110b693cd54a99820ff23510a23, type: 3}
+      hit_animation:
+      - {fileID: 21300000, guid: 4c16021735c7ed84c99d757e01b220ee, type: 3}
+    - parry_animation:
+      - {fileID: 21300000, guid: 3aef4b029b00c6541bb26d678f616f41, type: 3}
+      hit_animation:
+      - {fileID: 21300000, guid: 4c16021735c7ed84c99d757e01b220ee, type: 3}
+  player_pos: {x: -4, y: -1}
+  enemy_types:
+  - enemy_name: Birb
+    frames_per_second: 4
+    idle_animation:
+    - {fileID: 21300000, guid: a7653e8cdd9c4534eac05fd73d98f411, type: 3}
+    - {fileID: 21300000, guid: baff3d1142a5cf74b86ab91040064b4b, type: 3}
+    - {fileID: 21300000, guid: 5add05ae667d8834497c2df1087bd59a, type: 3}
+    - {fileID: 21300000, guid: f21f8c020156cf64c8fa0953b35bf8d8, type: 3}
+    attacks:
+    - anim_offset: -250
+      combo_timout: 500
+      pos_offset: 2.5
+      combos:
+      - animation:
+        - {fileID: 21300000, guid: bb86043d648c88240aacbad55c32bab8, type: 3}
+        - {fileID: 21300000, guid: 055b6b82befa8cb4b8c983a7abbedc8d, type: 3}
+    - anim_offset: -250
+      combo_timout: 500
+      pos_offset: 2.5
+      combos:
+      - animation:
+        - {fileID: 21300000, guid: 7d345fd8a14791649a979b3eff505885, type: 3}
+        - {fileID: 21300000, guid: a84e9b510ebbe484a86b333392230701, type: 3}
+    - anim_offset: -250
+      combo_timout: 500
+      pos_offset: 2.5
+      combos:
+      - animation:
+        - {fileID: 21300000, guid: 8fbb07a25b8e2f043bf6cad793b9e3ce, type: 3}
+        - {fileID: 21300000, guid: afaf5758dbc94844d862270fa0685c15, type: 3}
+    - anim_offset: -250
+      combo_timout: 500
+      pos_offset: 2.5
+      combos:
+      - animation:
+        - {fileID: 21300000, guid: b266e5ee10cff1a48a3f3b87a07513eb, type: 3}
+        - {fileID: 21300000, guid: 79b492526300a3c4386e7e5e2778ed42, type: 3}
+  enemies:
+  - spawn_time: 0
+    enemy_type_index: 0
+    attacks:
+    - time: 2000
+      attack_index: 0
+    - time: 3000
+      attack_index: 1
+    - time: 4000
+      attack_index: 2
+    - time: 5000
+      attack_index: 3
+  enemy_pos: {x: 2, y: -1}
+  score:
+    score: 0
+    combo: 0
+    max_combo: 0
+    is_max_combo: 1
+    is_perf_combo: 1
+    accuracy: 100
+    song_complete: 0
+    attempts: 0
