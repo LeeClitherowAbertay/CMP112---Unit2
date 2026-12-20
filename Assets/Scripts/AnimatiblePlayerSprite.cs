@@ -76,6 +76,14 @@ public class AnimatiblePlayerSprite : MonoBehaviour
             is_idle = false;
             current_parry = parry;
             was_hit = hit;
+            if (!was_hit)
+            {
+                gameObject.GetComponent<AudioSource>().PlayOneShot(player_type.parries[parry].parry_sound);
+            }
+            else
+            {
+                gameObject.GetComponent<AudioSource>().PlayOneShot(player_type.parries[parry].hit_sound);
+            }
         }
     }
 }

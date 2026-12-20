@@ -1,7 +1,9 @@
 using System;
 using System.Collections.Generic;
+using Unity.Mathematics;
 using Unity.VisualScripting;
 using UnityEngine;
+using Random = UnityEngine.Random;
 
 public class AnimatibleEnemySprite : MonoBehaviour
 {
@@ -142,8 +144,8 @@ public class AnimatibleEnemySprite : MonoBehaviour
     {
         Debug.Log("Kill Enemy");
         Debug.Log(_get_time_mills());
-        gameObject.GetComponent<Rigidbody2D>().gravityScale = 1;
-        gameObject.GetComponent<Rigidbody2D>().AddForce(new Vector2(40,40),ForceMode2D.Impulse);
+        gameObject.GetComponent<Rigidbody2D>().gravityScale = 3;
+        gameObject.GetComponent<Rigidbody2D>().AddForce(new Vector2(Random.Range(40.0f, 80.0f), Random.Range(40.0f, 80.0f)),ForceMode2D.Impulse);
         Destroy(gameObject,5);
         is_dead = true;
     }

@@ -27,20 +27,28 @@ MonoBehaviour:
     parries:
     - parry_animation:
       - {fileID: 21300000, guid: 0ec9a160acf57254c8b0c6d56dcc0867, type: 3}
+      parry_sound: {fileID: 8300000, guid: faafc1a1477fe414b8f84fdeb8a09902, type: 3}
       hit_animation:
       - {fileID: 21300000, guid: 4c16021735c7ed84c99d757e01b220ee, type: 3}
+      hit_sound: {fileID: 8300000, guid: 6aaf4fc2766ac53418707cb9699cb5a9, type: 3}
     - parry_animation:
       - {fileID: 21300000, guid: 9184fbfab6d62234e9254dc0a72cc506, type: 3}
+      parry_sound: {fileID: 8300000, guid: faafc1a1477fe414b8f84fdeb8a09902, type: 3}
       hit_animation:
       - {fileID: 21300000, guid: 4c16021735c7ed84c99d757e01b220ee, type: 3}
+      hit_sound: {fileID: 8300000, guid: 6aaf4fc2766ac53418707cb9699cb5a9, type: 3}
     - parry_animation:
       - {fileID: 21300000, guid: 214b4110b693cd54a99820ff23510a23, type: 3}
+      parry_sound: {fileID: 8300000, guid: faafc1a1477fe414b8f84fdeb8a09902, type: 3}
       hit_animation:
       - {fileID: 21300000, guid: 4c16021735c7ed84c99d757e01b220ee, type: 3}
+      hit_sound: {fileID: 8300000, guid: 6aaf4fc2766ac53418707cb9699cb5a9, type: 3}
     - parry_animation:
       - {fileID: 21300000, guid: 3aef4b029b00c6541bb26d678f616f41, type: 3}
+      parry_sound: {fileID: 8300000, guid: faafc1a1477fe414b8f84fdeb8a09902, type: 3}
       hit_animation:
       - {fileID: 21300000, guid: 4c16021735c7ed84c99d757e01b220ee, type: 3}
+      hit_sound: {fileID: 8300000, guid: 6aaf4fc2766ac53418707cb9699cb5a9, type: 3}
   player_pos: {x: -4, y: -1}
   enemy_types:
   - enemy_name: Birb
