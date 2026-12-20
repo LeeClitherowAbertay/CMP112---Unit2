@@ -39,7 +39,7 @@ public class AnimatibleEnemySprite : MonoBehaviour
 
     bool is_idle = true;
 
-
+    bool is_dead = false;
 
     SpriteRenderer sr;
 
@@ -60,6 +60,12 @@ public class AnimatibleEnemySprite : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
+
+        if (is_dead)
+        {
+            return;
+        }
+
         if(next_attack_time <= _get_time_mills())
         {
             if (attacks_left.Count > 0)
@@ -136,7 +142,10 @@ public class AnimatibleEnemySprite : MonoBehaviour
     {
         Debug.Log("Kill Enemy");
         Debug.Log(_get_time_mills());
-        Destroy(gameObject);
+        gameObject.GetComponent<Rigidbody2D>().gravityScale = 1;
+        gameObject.GetComponent<Rigidbody2D>().AddForce(new Vector2(40,40),ForceMode2D.Impulse);
+        Destroy(gameObject,5);
+        is_dead = true;
     }
 
     private void _set_next_attack()
