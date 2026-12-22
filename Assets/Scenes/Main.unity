@@ -885,7 +885,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SptiteAnimator
   UI_manager: {fileID: 2038940548}
-  start_deley_mills: 0
   enemy_pref: {fileID: 1719724289616618489, guid: 6c479dc5115010b4d9a8b3cdb2f5c319, type: 3}
   player_pref: {fileID: 1539756821668501382, guid: 9effa49dfbecde749acb4846fd6fe16b, type: 3}
   perf_window: 75
@@ -1297,7 +1296,19 @@ MonoBehaviour:
   m_TargetGraphic: {fileID: 942081649}
   m_OnClick:
     m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 2038940548}
+        m_TargetAssemblyTypeName: UIManager, Assembly-CSharp
+        m_MethodName: _quit
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!114 &942081649
 MonoBehaviour:
   m_ObjectHideFlags: 0
