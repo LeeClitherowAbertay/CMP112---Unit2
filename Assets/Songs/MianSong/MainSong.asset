@@ -104,55 +104,58 @@ MonoBehaviour:
       attack_index: 0
     - time: 25153
       attack_index: 0
+  - spawn_time: 25153
+    enemy_type_index: 0
+    attacks:
     - time: 29276
       attack_index: 0
     - time: 33399
-      attack_index: 0
+      attack_index: 1
     - time: 37660
-      attack_index: 0
+      attack_index: 2
     - time: 41784
-      attack_index: 0
+      attack_index: 3
     - time: 45907
-      attack_index: 0
+      attack_index: 3
     - time: 50099
-      attack_index: 0
+      attack_index: 2
     - time: 54291
-      attack_index: 0
+      attack_index: 1
     - time: 58552
       attack_index: 0
     - time: 62675
       attack_index: 0
     - time: 66799
-      attack_index: 0
+      attack_index: 1
     - time: 70992
-      attack_index: 0
+      attack_index: 2
     - time: 75138
-      attack_index: 0
+      attack_index: 3
     - time: 79475
       attack_index: 0
     - time: 83567
-      attack_index: 0
+      attack_index: 1
     - time: 87691
-      attack_index: 0
+      attack_index: 2
     - time: 91814
-      attack_index: 0
+      attack_index: 3
     - time: 96006
       attack_index: 0
     - time: 100267
-      attack_index: 0
+      attack_index: 3
     - time: 104253
-      attack_index: 0
+      attack_index: 2
     - time: 108582
-      attack_index: 0
+      attack_index: 1
     - time: 112775
       attack_index: 0
   enemy_pos: {x: 2, y: -1}
   score:
     score: 0
     combo: 0
-    max_combo: 14
+    max_combo: 27
     is_max_combo: 1
     is_perf_combo: 1
     accuracy: 100
     song_complete: 0
-    attempts: 2
+    attempts: 3
