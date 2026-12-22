@@ -70,6 +70,7 @@ public class AnimatiblePlayerSprite : MonoBehaviour
 
     public void _start_parry(int parry, bool hit)
     {
+        Debug.Log(parry);
         if (parry < player_type.parries.Count)
         {
             start_time = Time.time;

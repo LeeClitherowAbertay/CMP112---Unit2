@@ -112,6 +112,7 @@ public class AnimatibleEnemySprite : MonoBehaviour
     {
         Debug.Log("attack_started");
         Debug.Log(_get_time_mills());
+        Debug.Log(Time.time);
 
         frame = 0;
         start_time = Time.time;
@@ -139,6 +140,7 @@ public class AnimatibleEnemySprite : MonoBehaviour
         frame = 0;
         start_time = Time.time;
         is_idle = true;
+        gameObject.transform.position = default_pos;
     }
     private void _end()
     {

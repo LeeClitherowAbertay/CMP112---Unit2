@@ -32,6 +32,7 @@ public class Song : ScriptableObject
 
     public AudioClip song;
     public float duration_in_seconds;
+    public int start_deley_mills;
 
     public PlayerType player_type;
     public Vector2 player_pos;

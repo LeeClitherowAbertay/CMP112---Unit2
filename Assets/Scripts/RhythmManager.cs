@@ -10,7 +10,6 @@ public class RhythmManager : MonoBehaviour
 {
 
     public UIManager UI_manager;
-    public int start_deley_mills;
 
     private AudioSource audio_source;
 
@@ -85,6 +84,7 @@ public class RhythmManager : MonoBehaviour
             {
                 _spawn_enemy(enemies_left[i]);
                 enemies_left.RemoveAt(i);
+                Debug.Log(Time.time);
             }
         }
 
@@ -121,7 +121,7 @@ public class RhythmManager : MonoBehaviour
                     if (active_enemies[enemy_index].attacks[attack_index].time + good_window <= _get_time())
                     {
                         _hit(enemy_index, attack_index);
-                        _miss(attack_index);
+                        _miss(active_enemies[enemy_index].attacks[attack_index].attack_index);
                     }
                     else
                     {
@@ -147,13 +147,15 @@ public class RhythmManager : MonoBehaviour
 
     public void _start_song(Song new_song)
     {
+
+        Debug.Log(Time.time);
         if (new_song == null)
         {
             return;
         }
         rhythm_playing = true;
         song = new_song;
-        start_time = Mathf.FloorToInt(Time.time * 1000) + start_deley_mills;
+        start_time = Mathf.FloorToInt(Time.time * 1000) + song.start_deley_mills;
         Debug.Log(_get_time());
 
         current_score = new ScoreData();
@@ -171,7 +173,7 @@ public class RhythmManager : MonoBehaviour
         player_obj.transform.position = song.player_pos;
         active_animators.Add(player_obj);
 
-        Invoke("_play_song", (float)start_deley_mills / 1000);
+        Invoke("_play_song", (float)song.start_deley_mills / 1000);
     }
 
     public void _end_song()
@@ -231,6 +233,7 @@ public class RhythmManager : MonoBehaviour
         AnimatibleEnemySprite enemy_animator_script = enemy_animator.GetComponent<AnimatibleEnemySprite>();
         enemy_animator_script.enemy_type = song.enemy_types[song.enemies[enemy_index].enemy_type_index];
         enemy_animator_script.player_pos = song.player_pos;
+        enemy_animator_script.default_pos = song.enemy_pos;
         enemy_animator_script.song_start_time = start_time;
 
         List<Attack> attacks = new List<Attack> { };
@@ -266,18 +269,18 @@ public class RhythmManager : MonoBehaviour
                 if (active_enemies[i].attacks[next_attack_index].time - perf_window <= _get_time() && active_enemies[i].attacks[next_attack_index].time + perf_window >= _get_time())
                 {
                     Debug.Log("Perfect");
-                    player_animator._start_parry(next_attack_index, false);
+                    player_animator._start_parry(active_enemies[i].attacks[next_attack_index].attack_index, false);
                     _hit_score(true);
                 }
                 else if (active_enemies[i].attacks[next_attack_index].time - good_window <= _get_time() && active_enemies[i].attacks[next_attack_index].time + good_window >= _get_time())
                 {
                     Debug.Log("Good");
-                    player_animator._start_parry(next_attack_index, false);
+                    player_animator._start_parry(active_enemies[i].attacks[next_attack_index].attack_index, false);
                     _hit_score(false);
                 }
                 else
                 {
-                    _miss(next_attack_index);
+                    _miss(active_enemies[i].attacks[next_attack_index].attack_index);
                 }
             }
         }

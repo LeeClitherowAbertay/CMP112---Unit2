@@ -17,6 +17,7 @@ MonoBehaviour:
   song_name: MainSong
   song: {fileID: 8300000, guid: 77850010a53792843a614d2eba05bd20, type: 3}
   duration_in_seconds: 116
+  start_deley_mills: 4000
   player_type:
     frames_per_second: 4
     idle_animation:
@@ -91,21 +92,67 @@ MonoBehaviour:
   - spawn_time: 0
     enemy_type_index: 0
     attacks:
-    - time: 2000
+    - time: 4192
       attack_index: 0
-    - time: 3000
-      attack_index: 1
-    - time: 4000
-      attack_index: 2
-    - time: 5000
-      attack_index: 3
+    - time: 8384
+      attack_index: 0
+    - time: 12508
+      attack_index: 0
+    - time: 16631
+      attack_index: 0
+    - time: 20892
+      attack_index: 0
+    - time: 25153
+      attack_index: 0
+    - time: 29276
+      attack_index: 0
+    - time: 33399
+      attack_index: 0
+    - time: 37660
+      attack_index: 0
+    - time: 41784
+      attack_index: 0
+    - time: 45907
+      attack_index: 0
+    - time: 50099
+      attack_index: 0
+    - time: 54291
+      attack_index: 0
+    - time: 58552
+      attack_index: 0
+    - time: 62675
+      attack_index: 0
+    - time: 66799
+      attack_index: 0
+    - time: 70992
+      attack_index: 0
+    - time: 75138
+      attack_index: 0
+    - time: 79475
+      attack_index: 0
+    - time: 83567
+      attack_index: 0
+    - time: 87691
+      attack_index: 0
+    - time: 91814
+      attack_index: 0
+    - time: 96006
+      attack_index: 0
+    - time: 100267
+      attack_index: 0
+    - time: 104253
+      attack_index: 0
+    - time: 108582
+      attack_index: 0
+    - time: 112775
+      attack_index: 0
   enemy_pos: {x: 2, y: -1}
   score:
     score: 0
     combo: 0
-    max_combo: 0
+    max_combo: 14
     is_max_combo: 1
     is_perf_combo: 1
     accuracy: 100
     song_complete: 0
-    attempts: 0
+    attempts: 2
